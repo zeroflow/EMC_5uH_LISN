@@ -25,9 +25,9 @@ the VNA was terminated in 50 Ω.
 
 | File | Measurement | Calibration |
 |---|---|---|
-| [`lisn_Zp.s1p`](measurements/lisn_Zp.s1p), [`lisn_Zn.s1p`](measurements/lisn_Zn.s1p) | S11 at the DUT port (+ resp. − to GND), RF port terminated in 50 Ω | SOL at the banana jacks (shorting plug, 50 Ω resistor) |
-| [`lisn_Tp.s2p`](measurements/lisn_Tp.s2p), [`lisn_Tn.s2p`](measurements/lisn_Tn.s2p) | port 1 at the DUT port, port 2 at the RF port of the same line | full SOLT incl. isolation at the SMA cable ends |
-| [`lisn_Xpm.s2p`](measurements/lisn_Xpm.s2p) | port 1 at DUT port +, port 2 at RF port − | as above |
+| [`lisn_Zp.s1p`](lisn_Zp.s1p), [`lisn_Zn.s1p`](lisn_Zn.s1p) | S11 at the DUT port (+ resp. − to GND), RF port terminated in 50 Ω | SOL at the banana jacks (shorting plug, 50 Ω resistor) |
+| [`lisn_Tp.s2p`](lisn_Tp.s2p), [`lisn_Tn.s2p`](lisn_Tn.s2p) | port 1 at the DUT port, port 2 at the RF port of the same line | full SOLT incl. isolation at the SMA cable ends |
+| [`lisn_Xpm.s2p`](lisn_Xpm.s2p) | port 1 at DUT port +, port 2 at RF port − | as above |
 
 All files are Touchstone, `# HZ S RI R 50`.
 
@@ -40,7 +40,7 @@ All files are Touchstone, `# HZ S RI R 50`.
 
 ### Impedance
 
-![LISN impedance](measurements/lisn_impedance.png)
+![LISN impedance](lisn_impedance.png)
 
 Both lines stay within **±4 % of 5.5 µH ∥ 50 Ω** from 150 kHz to 30 MHz. The 5.5 µH follow from
 the 5 × 1.1 µH Würth 744314110 in series. Against the nominal 5 µH the impedance is up to 8 % high
@@ -56,7 +56,7 @@ below 1 MHz, well inside ±20 %. The two lines differ by less than 0.3 Ω.
 
 ### Voltage division factor
 
-![Voltage division factor](measurements/lisn_transfer.png)
+![Voltage division factor](lisn_transfer.png)
 
 `k = 20·log|1 + S11| − 20·log|S21|` is the ratio of the voltage at the DUT port to the voltage at
 the RF port. Add it to the analyzer reading to get the voltage at the DUT port.
@@ -77,7 +77,7 @@ so little voltage reaches the DUT port in the first place. k stays flat.
 
 ### Crosstalk between the lines
 
-![Crosstalk](measurements/lisn_isolation.png)
+![Crosstalk](lisn_isolation.png)
 
 Feeding line + and reading the RF port of line − gives only the NanoVNA noise (median ≈ −92 dB,
 no coherent trace, random phase): more than 70 dB below the wanted transfer. Each RF port sees
