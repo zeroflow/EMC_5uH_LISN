@@ -15,6 +15,7 @@ generated from the unmodified `5uH_LISN.kicad_sch`, `5uH_LISN.kicad_pcb` and
 | `out/hand_bom.csv` | Parts you solder yourself |
 | `addons.csv` | Accessories for measuring with the LISN (Mouser BOM import format), not part of the board |
 | `out/order_bom.csv` | The same parts in the column names of Mouser's BOM import: `Quantity 1` = 1 LISN, `Quantity 2` = 10 LISNs |
+| `MEASUREMENTS.md`, `measurements/` | How a build from this folder performs: impedance, voltage division factor, crosstalk (NanoVNA, Touchstone files) |
 
 `generate.py` refuses to write anything unless every reference in the
 schematic and on the PCB appears exactly once in `parts.csv` and the values
