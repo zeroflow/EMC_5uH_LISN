@@ -21,7 +21,7 @@ measured; `lcsc` and `full` are **completely untested** (see
 | Case | hand: Hammond 1590B | hand | hand |
 | Assembly side | bottom | bottom | both |
 | Files | `out/` | `out/lcsc/` | `out/full/` |
-| Quote, 5 boards (2026-12-05, not ordered) | – | €128.77 | €209.40 + possible review fee |
+| Price, JLCPCB only (see [Prices](#prices)) | €117.14 for 10, ordered 2026-11-18, OSP | €128.77 for 5, quote 2026-12-05, ENIG, not ordered | €209.40 for 5, quote 2026-12-05, ENIG, not ordered, + possible review fee |
 | Status | built and [measured](measurements/) | preview and BOM checked | BOM checked, preview not loaded |
 
 H1–H4 are mounting holes (`dnp`). The default build keeps the inductors and
@@ -114,18 +114,38 @@ pads are SMD, and `generate.py` writes the placement itself.
   4 mm jack was checked against the 5.2 mm hole.
 - The placement preview did not load, so the jack positions are not checked.
 
-**Quotes for 5 boards** (2026-12-05, ENIG, without case and shipping):
+## Prices
 
-| | `lcsc` | `full` |
-|---|---|---|
-| PCB | €23.95 | €23.95 |
-| Assembly | €104.82 | €185.45 |
-| of which components | €43.01 | €71.39 |
-| of which setup fee + stencil | €31.38 | €62.75 (both sides) |
-| of which hand soldering, manual assembly, fixture | – | €19.35 |
-| **Total** | **€128.77** | **€209.40** |
+JLCPCB charges only, without shipping, customs, case and the parts fitted by
+hand.
 
-The possible advanced option fee for the banana jacks is not included.
+| | Default | `lcsc` | `full` |
+|---|---|---|---|
+| Kind | **ordered** 2026-11-18 | quote 2026-12-05, not ordered | quote 2026-12-05, not ordered |
+| Boards made / assembled | 10 / 10 | 5 / 5 | 5 / 5 |
+| Surface finish | OSP | ENIG | ENIG |
+| PCB | €10.64 | €23.95 | €23.95 |
+| Assembly | €106.50 | €104.82 | €185.45 |
+| of which components | €47.81 | €43.01 | €71.39 |
+| of which extended components fee | €25.36 | in assembly | in assembly |
+| of which setup fee + stencil | €31.02 | €31.38 | €62.75 (both sides) |
+| of which hand soldering, manual assembly, fixture | – | – | €19.35 |
+| **Total** | **€117.14** | **€128.77** | **€209.40** |
+| per assembled board | €11.71 | €25.75 | €41.88 |
+
+Notes:
+
+- **Not directly comparable.** The default order has 10 boards with OSP; the
+  quotes have 5 boards with ENIG (the ENIG finish alone was €16.14 there).
+  The default price also leaves out the 12 inductors and the jacks, which are
+  bought separately; `lcsc`
+  includes the inductors, `full` also the jacks.
+- **Default order line items:** PCB = engineering fee €3.64 + board €7.00.
+  Assembly = setup fee €23.40, stencil €7.62, components €47.81, extended
+  components fee €25.36, SMT assembly €2.13, packaging €0.47. These add up to
+  €106.79; JLCPCB charged €106.50 (difference not itemised).
+- The possible advanced option fee for the banana jacks in `full` is not
+  included.
 
 ## Accessories (`addons.csv`)
 
