@@ -13,13 +13,15 @@ generated from the unmodified `5uH_LISN.kicad_sch`, `5uH_LISN.kicad_pcb` and
 | `out/jlc_bom.csv` | BOM for JLCPCB assembly (`jlc` parts only) |
 | `out/jlc_cpl.csv` | Placement file for those parts |
 | `out/hand_bom.csv` | Parts you solder yourself |
+| `variant_lcsc.csv` | **Untested** option: all inductors assembled by JLCPCB with LCSC parts (see [below](#option-inductors-from-lcsc)) |
+| `out/lcsc/` | BOMs and placement for that option; Gerbers as in `out/` |
 | `addons.csv` | Accessories for measuring with the LISN (Mouser BOM import format), not part of the board |
 | `out/order_bom.csv` | The same parts in the column names of Mouser's BOM import: `Quantity 1` = 1 LISN, `Quantity 2` = 10 LISNs |
 | [`measurements/`](measurements/) | How a build from this folder performs: impedance, voltage division factor, crosstalk (NanoVNA, Touchstone files) |
 
 `generate.py` refuses to write anything unless every reference in the
 schematic and on the PCB appears exactly once in `parts.csv` and the values
-match the schematic. `generate.py --check` reports stale files in `out/`.
+match the schematic, and every `jlc` part has SMD pads only. `generate.py --check` reports stale files in `out/`.
 
 ## Who fits what
 
@@ -50,6 +52,59 @@ All SMD parts sit on the **bottom** side, the SMA and banana jacks on the top.
    The Coilcraft 1008PS-105KRC (L6/L12) was not in stock at Mouser on
    2026-10-22 (lead time 9 weeks); plan the order around it. Coilcraft
    samples are free on request.
+
+## Option: inductors from LCSC
+
+> **Completely untested.** Never ordered, never built, never measured. Worked
+> out on 2026-12-05 up to a quote and the JLCPCB placement preview, then not
+> ordered because no further units were needed.
+
+**Why it exists:** the default build leaves 12 inductors to hand soldering,
+and the Coilcraft 1008PS had 9 weeks lead time. When this folder was first
+written (2026-10-22), the inductors were taken as hand parts because the
+upstream footprints are marked `exclude_from_pos_files`, the Würth part was
+out of stock at LCSC and the 1008PS footprint was assumed to fit Coilcraft
+only. Neither LCSC substitutes nor JLCPCB Global Sourcing were looked at. This
+option is the result of looking: everything except the jacks can be assembled
+by JLCPCB from LCSC stock, on the same PCB.
+
+`variant_lcsc.csv` replaces the 12 hand-soldered inductors with LCSC parts, so
+JLCPCB assembles everything except the SMA and banana jacks. Same PCB, no
+footprint change: the inductor footprints are marked `through_hole
+exclude_from_pos_files` upstream, but their pads are SMD, and `generate.py`
+writes the placement itself. Order with `out/gerbers.zip` and the files in
+`out/lcsc/`.
+
+| Ref | Default | Option | |
+|---|---|---|---|
+| L1–L5, L7–L11 | Würth 744314110, 1.1 µH, ferrite | Vishay IHLP2525CZER1R0M01 (C845018), 1.0 µH, powder core | 5 × 1.0 = 5.0 µH per line instead of 5.5 µH |
+| L6, L12 | Coilcraft 1008PS-105KRC | MYX MWI1008PS102MST-HF (C48946652) | same rating (1 mH, 110 mA, 29 Ω) |
+
+Before ordering:
+
+- **Not measured.** The results in [`measurements/`](measurements/) are for the
+  default build. The IHLP is a powder-core part (Vishay specifies it up to
+  5 MHz for power conversion); above a few MHz the LISN impedance is set by the
+  50 Ω, but self resonance and parasitic capacitance differ from the Würth
+  part. Measure the first unit before relying on it.
+- **Fit:** IHLP-2525CZ body 6.86 × 6.47 mm, terminals 3.18 × 1.27 mm (Vishay
+  datasheet) lie inside the 3 × 3 mm WE-HCI pads. The MYX part was not checked
+  against a drawing.
+- **Rotation:** checked in the JLCPCB preview on 2026-12-05: all twelve
+  inductors sit with their terminals on the pads (L6/L12 need `rot_offset` 90
+  because the upstream 1008PS footprint has its pads along Y).
+- **BOM matching** on 2026-12-05: all 20 LCSC numbers matched, no warnings.
+  Quote for 5 boards (PCB with ENIG + assembly, without jacks, case and
+  shipping): €128.77, of which €43.01 components.
+- **Jacks (not included, researched only):** both are at JLCPCB as Extended
+  parts, stock not checked. They sit on the top side, so they would be a
+  second (THT) assembly step, which `generate.py` does not produce.
+  - J1/J2: TE 5-1814832-2 = LCSC C482015, JLCPCB lists it for wave soldering.
+  - J3–J8: Keystone 575-8 = JLCPCB C4994335, listed as "assembly difficulty
+    high"; the LCSC product page was not found and an earlier listing showed it
+    out of stock. It is a swage-mount jack: check whether JLCPCB swages it or
+    only solders it before relying on it. No other 4 mm jack was checked
+    against the 5.2 mm hole.
 
 ## Accessories (`addons.csv`)
 
@@ -91,8 +146,8 @@ JLCPCB before ordering.
 ## Regenerating
 
 ```bash
-python3 jlcpcb/generate.py          # writes out/
-python3 jlcpcb/generate.py --check  # exit 1 if out/ is stale
+python3 jlcpcb/generate.py          # writes out/ and out/<variant>/
+python3 jlcpcb/generate.py --check  # exit 1 if anything in out/ is stale
 ```
 
 Placement coordinates are in the Gerber coordinate system (PCB file origin,
