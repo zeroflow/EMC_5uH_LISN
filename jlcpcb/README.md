@@ -106,14 +106,15 @@ Before ordering:
   Quote for 5 boards (PCB with ENIG + assembly, without jacks, case and
   shipping): €128.77, of which €43.01 components.
 - **Jacks:** `variant_full.csv` (`out/full/`) also gives the jacks to JLCPCB
-  as `jlc_tht` parts (top side, through-hole). Only the case is left. Not
-  uploaded to JLCPCB yet; stock not checked.
-  - J1/J2: TE 5-1814832-2 = LCSC C482015, JLCPCB lists it for wave soldering.
-  - J3–J8: Keystone 575-8 = JLCPCB C4994335, listed as "assembly difficulty
-    high"; the LCSC product page was not found and an earlier listing showed it
-    out of stock. It is a swage-mount jack: check whether JLCPCB swages it or
-    only solders it before relying on it. No other 4 mm jack was checked
-    against the 5.2 mm hole.
+  as `jlc_tht` parts (top side, through-hole). Only the case is left. BOM
+  matching on 2026-12-05 (5 boards):
+  - J1/J2: BAT WIRELESS BWSMA-KE-Z001 (C496549) instead of the TE
+    5-1814832-2 (C482015 was 4 pieces short). Vertical, ground posts 0.9 mm
+    square on 5.08 mm, datasheet holes 1.4 mm; the footprint has 1.5/1.7 mm.
+  - J3–J8: Keystone 575-8 (C4994335) matched and in stock (about $0.92 each),
+    but flagged "processing of this component is difficult": JLCPCB reviews
+    the order and may charge for the PCBA advanced option. It is a
+    swage-mount jack. No other 4 mm jack was checked against the 5.2 mm hole.
 
 ## Accessories (`addons.csv`)
 
