@@ -103,8 +103,9 @@ Before ordering:
   inductors sit with their terminals on the pads (L6/L12 need `rot_offset` 90
   because the upstream 1008PS footprint has its pads along Y).
 - **BOM matching** on 2026-12-05: all 20 LCSC numbers matched, no warnings.
-  Quote for 5 boards (PCB with ENIG + assembly, without jacks, case and
-  shipping): €128.77, of which €43.01 components.
+  Quote for 5 boards (for information, not ordered; PCB with ENIG +
+  assembly, without jacks, case and shipping): €128.77, of which €43.01
+  components.
 - **Jacks:** `variant_full.csv` (`out/full/`) also gives the jacks to JLCPCB
   as `jlc_tht` parts (top side, through-hole). Only the case is left. BOM
   matching on 2026-12-05 (5 boards):
@@ -115,6 +116,12 @@ Before ordering:
     but flagged "processing of this component is difficult": JLCPCB reviews
     the order and may charge for the PCBA advanced option. It is a
     swage-mount jack. No other 4 mm jack was checked against the 5.2 mm hole.
+  - Quote for 5 boards (for information, not ordered): €209.40 (PCB €23.95,
+    assembly €185.45, of which €71.39 components). Assembling both sides
+    doubles setup fee (€47.50) and stencil (€15.25) and adds hand soldering
+    (€3.33), manual assembly (€0.77) and an assembly fixture (€15.25). The
+    possible advanced option fee for the banana jacks is not included. The
+    placement preview did not load, so the jack positions are not checked.
 
 ## Accessories (`addons.csv`)
 
