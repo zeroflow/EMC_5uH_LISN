@@ -37,7 +37,9 @@ HERE = Path(__file__).resolve().parent
 PARTS = HERE / "parts.csv"
 OUT = HERE / "out"
 
-ASSEMBLY = ("jlc", "hand", "dnp")
+ASSEMBLY = ("jlc", "jlc_tht", "hand", "dnp")
+JLC = ("jlc", "jlc_tht")  # in the JLCPCB BOM and placement; jlc = SMD pads only, jlc_tht = THT pads only
+PADS = {"jlc": {"smd"}, "jlc_tht": {"thru_hole"}}
 GERBER_EXT = (".gtl", ".gbl", ".gto", ".gbo", ".gts", ".gbs", ".gtp", ".gbp", ".gm1", ".drl")
 
 
@@ -120,10 +122,10 @@ def validate(sch, pcb, parts):
         i = row["src"]
         if row["assembly"] not in ASSEMBLY:
             errors.append(f"{i}: assembly '{row['assembly']}' not in {ASSEMBLY}")
-        if row["assembly"] == "jlc" and not re.fullmatch(r"C\d+", row["lcsc"]):
-            errors.append(f"{i}: jlc part needs an LCSC number")
-        if row["assembly"] != "jlc" and row["lcsc"]:
-            errors.append(f"{i}: LCSC number only for assembly = jlc")
+        if row["assembly"] in JLC and not re.fullmatch(r"C\d+", row["lcsc"]):
+            errors.append(f"{i}: {row['assembly']} part needs an LCSC number")
+        if row["assembly"] not in JLC and row["lcsc"]:
+            errors.append(f"{i}: LCSC number only for assembly = {' or '.join(JLC)}")
         for ref in row["refs"]:
             if ref in seen:
                 errors.append(f"{i}: {ref} already listed in {seen[ref]}")
@@ -132,14 +134,14 @@ def validate(sch, pcb, parts):
                 errors.append(f"{i}: {ref} not in schematic")
             elif sch[ref][0] != row["value"]:
                 errors.append(f"{i}: {ref} value '{row['value']}' != schematic '{sch[ref][0]}'")
-            if row["assembly"] == "jlc":
+            if row["assembly"] in JLC:
                 fp = pcb.get(ref)
                 if fp is None:
-                    errors.append(f"{i}: {ref} is a jlc part but not on the PCB")
-                elif fp["pad_types"] != {"smd"}:
+                    errors.append(f"{i}: {ref} is a {row['assembly']} part but not on the PCB")
+                elif fp["pad_types"] != PADS[row["assembly"]]:
                     # The upstream inductor footprints carry 'through_hole exclude_from_pos_files'
                     # although all their pads are SMD; the pads decide what JLCPCB can place.
-                    errors.append(f"{i}: {ref} is a jlc part but has pads {sorted(fp['pad_types'])}")
+                    errors.append(f"{i}: {ref} is a {row['assembly']} part but has pads {sorted(fp['pad_types'])}")
     for ref in sorted(set(sch) | set(pcb), key=natural_key):
         if ref not in seen:
             errors.append(f"{ref} (schematic/PCB) missing in parts.csv")
@@ -159,7 +161,7 @@ def csv_text(header, rows):
 def build_bom(parts, pcb):
     rows = []
     for row in parts:
-        if row["assembly"] != "jlc":
+        if row["assembly"] not in JLC:
             continue
         refs = sorted(row["refs"], key=natural_key)
         footprint = pcb[refs[0]]["footprint"].split(":")[-1]
@@ -170,7 +172,7 @@ def build_bom(parts, pcb):
 def build_cpl(parts, pcb):
     rows = []
     for row in parts:
-        if row["assembly"] != "jlc":
+        if row["assembly"] not in JLC:
             continue
         for ref in row["refs"]:
             fp = pcb[ref]
@@ -246,7 +248,8 @@ def assembly_files(parts, pcb):
 
 def summary(parts):
     counts = {a: sum(len(r["refs"]) for r in parts if r["assembly"] == a) for a in ASSEMBLY}
-    return (f"jlc {counts['jlc']} parts / {sum(r['assembly'] == 'jlc' for r in parts)} LCSC numbers, "
+    tht = f" + {counts['jlc_tht']} THT" if counts["jlc_tht"] else ""
+    return (f"jlc {counts['jlc']}{tht} parts / {sum(r['assembly'] in JLC for r in parts)} LCSC numbers, "
             f"hand {counts['hand']}, dnp {counts['dnp']}")
 
 

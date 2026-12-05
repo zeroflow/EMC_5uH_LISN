@@ -15,6 +15,7 @@ generated from the unmodified `5uH_LISN.kicad_sch`, `5uH_LISN.kicad_pcb` and
 | `out/hand_bom.csv` | Parts you solder yourself |
 | `variant_lcsc.csv` | **Untested** option: all inductors assembled by JLCPCB with LCSC parts (see [below](#option-inductors-from-lcsc)) |
 | `out/lcsc/` | BOMs and placement for that option; Gerbers as in `out/` |
+| `variant_full.csv`, `out/full/` | **Untested** option: as `lcsc`, plus SMA and banana jacks assembled by JLCPCB (THT) |
 | `addons.csv` | Accessories for measuring with the LISN (Mouser BOM import format), not part of the board |
 | `out/order_bom.csv` | The same parts in the column names of Mouser's BOM import: `Quantity 1` = 1 LISN, `Quantity 2` = 10 LISNs |
 | [`measurements/`](measurements/) | How a build from this folder performs: impedance, voltage division factor, crosstalk (NanoVNA, Touchstone files) |
@@ -54,6 +55,14 @@ All SMD parts sit on the **bottom** side, the SMA and banana jacks on the top.
    samples are free on request.
 
 ## Option: inductors from LCSC
+
+Three builds from the same Gerbers:
+
+| Build | Files | JLCPCB fits | You fit |
+|---|---|---|---|
+| Default (closest to the original, measured) | `out/` | all R, C, D, GDT (SMD) | 12 inductors, jacks, case |
+| `lcsc` (untested) | `out/lcsc/` | + all inductors (SMD) | jacks, case |
+| `full` (untested) | `out/full/` | + SMA and banana jacks (THT, top side) | case |
 
 > **Completely untested.** Never ordered, never built, never measured. Worked
 > out on 2026-12-05 up to a quote and the JLCPCB placement preview, then not
@@ -96,9 +105,9 @@ Before ordering:
 - **BOM matching** on 2026-12-05: all 20 LCSC numbers matched, no warnings.
   Quote for 5 boards (PCB with ENIG + assembly, without jacks, case and
   shipping): €128.77, of which €43.01 components.
-- **Jacks (not included, researched only):** both are at JLCPCB as Extended
-  parts, stock not checked. They sit on the top side, so they would be a
-  second (THT) assembly step, which `generate.py` does not produce.
+- **Jacks:** `variant_full.csv` (`out/full/`) also gives the jacks to JLCPCB
+  as `jlc_tht` parts (top side, through-hole). Only the case is left. Not
+  uploaded to JLCPCB yet; stock not checked.
   - J1/J2: TE 5-1814832-2 = LCSC C482015, JLCPCB lists it for wave soldering.
   - J3–J8: Keystone 575-8 = JLCPCB C4994335, listed as "assembly difficulty
     high"; the LCSC product page was not found and an earlier listing showed it
