@@ -42,6 +42,7 @@ through-hole; the upstream layout also marks the inductor footprints
 | `out/<build>/hand_bom.csv` | Parts you solder yourself |
 | `out/<build>/order_bom.csv` | The hand parts in the column names of Mouser's BOM import: `Quantity 1` = 1 LISN, `Quantity 2` = 10 LISNs |
 | `addons.csv` | Accessories for measuring with the LISN (Mouser BOM import format), not part of the board |
+| `3d/5uH_LISN_pcb.step` | 3D model of the board for case work (see [Case](#case)) |
 | [`measurements/`](measurements/) | How the default build performs: impedance, voltage division factor, crosstalk (NanoVNA, Touchstone files) |
 
 `<build>` is nothing for the default build, `lcsc` or `full`.
@@ -168,6 +169,22 @@ The PCB **replaces the lid** of a Hammond 1590B: it is screwed onto the box
 with the four lid screws (H1–H4), components facing inside, jacks outside.
 The 1590BBK named in the schematic is powder coated, which insulates the rim.
 Either remove the coating where the PCB touches it or use the unpainted 1590B.
+
+`3d/5uH_LISN_pcb.step` is the board with all holes and the SMD parts that have
+a model in the KiCad library (resistors, capacitors, BAV99), exported from the
+unmodified `5uH_LISN.kicad_pcb` with KiCad 9.0.2:
+
+```bash
+kicad-cli pcb export step --subst-models -D KISYS3DMOD=<kicad-packages3D> \
+  -o jlcpcb/3d/5uH_LISN_pcb.step 5uH_LISN.kicad_pcb
+```
+
+Not modelled: the SMA jacks J1/J2 (no model in the KiCad library for this
+footprint), C1/C2, the inductors, the GDTs and the banana jacks. Their holes
+are in the board, which is what the cut-outs in the case need. For the case
+itself and the jacks, use the STEP models from Hammond (1590B) and TE
+(5-1814832-2) and place them on the holes. The KiCad models are CC-BY-SA 4.0
+with an exception for generated files (KiCad library license).
 
 ## Deviations from the original BOM
 
